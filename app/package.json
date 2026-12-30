@@ -4,7 +4,7 @@
   "private": true,
   "description": "万选 用户端（uni-app，跑 H5）",
   "license": "MIT",
-  "author": "王海帆 <qingran_7023@qq.com>",
+  "author": "whfdzk <qingran_7023@qq.com>",
   "scripts": {
     "dev": "uni",
     "build": "uni build",

@@ -5,7 +5,7 @@
   "type": "module",
   "description": "万选 管理端",
   "license": "MIT",
-  "author": "王海帆 <qingran_7023@qq.com>",
+  "author": "whfdzk <qingran_7023@qq.com>",
   "engines": {
     "node": ">=20.0.0"
   },
