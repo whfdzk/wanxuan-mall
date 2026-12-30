@@ -1,0 +1,89 @@
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    threads:
+      max: 200
+    max-connections: 10000
+    # 开抢那一下连接是同时涌来的，等待队列太短会直接被拒绝
+    accept-count: 5000
+
+spring:
+  application:
+    name: wanxuan-shop
+  config:
+    # 单独启动后端时（mvn spring-boot:run），也读项目根目录的 local.env；没有这个文件就算了
+    import: "optional:file:../local.env[.properties],optional:file:./local.env[.properties]"
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:wanxuan_shop}?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL:20}
+      connection-timeout: 60000
+      # 扣库存要看到别人刚提交的结果，所以用“读已提交”
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 10s
+      # 管道、流的读取要单独占一条连接，没有池子就每次现建，又慢又会把端口用光
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 32
+          max-idle: 16
+          min-idle: 4
+  task:
+    scheduling:
+      pool:
+        size: 6
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    local-cache-scope: statement
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    root: warn
+    com.wanxuan: info
+    # 有的系统不支持 Redis 连接的保活参数，每建一条连接就刷三行警告，不影响使用
+    io.netty.bootstrap: error
+
+app:
+  # 五个亮点模块各有三版，改数字就能换。环境变量也行，例如 APP_SECKILL_VERSION=1
+  seckill.version: 3
+  search.version: 3
+  spec.version: 3
+  price.version: 3
+  order.version: 3
+
+  # 下单后多少秒不付款就关掉；秒杀单给的时间短一些
+  hold-seconds: 900
+  seckill-hold-seconds: 300
+  # 超时关单第一版：多久扫一次全表
+  scan-seconds: 30
+  redis-prefix: "sp:"
+  # 第一次启动造多少个演示商品
+  demo-products: 30000
+  # 启动时要不要造数据、建索引。只有自动测试才关掉
+  prepare-on-start: true
+  # 搜索索引存到哪个目录，下次启动直接读，不用重建
+  data-dir: ${DATA_DIR:data}
+  # 实测接口的开关。它能批量造用户、改配置，平时一定要关着
+  bench-enabled: ${BENCH_ENABLED:false}
+  pay:
+    # 模拟渠道给回调签名用的密钥，只在本机演示用
+    sign-key: ${PAY_SIGN_KEY:demo-sign-key}
+  ai:
+    # 不填 api-key 就用本地的假模型（演示模式）
+    base-url: ${AI_BASE_URL:https://api.deepseek.com}
+    model: ${AI_MODEL:deepseek-chat}
+    api-key: ${AI_API_KEY:}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  商品多条件检索的动态 SQL。
+  页面上的条件都是可选的，用户填几个就拼几个，所以用 if 包住，再用 where 自动吃掉多余的 AND。
+  库存和规格数要连 sku 表，先按商品聚合成一行再 join，避免主表被放大后分页算错。
+-->
+<mapper namespace="com.wanxuan.shop.admin.ProductQueryMapper">
+
+    <sql id="whereClause">
+        <where>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (p.title LIKE CONCAT('%', #{q.keyword}, '%')
+                     OR p.brand LIKE CONCAT('%', #{q.keyword}, '%')
+                     OR p.subtitle LIKE CONCAT('%', #{q.keyword}, '%'))
+            </if>
+            <if test="q.brand != null and q.brand != ''">
+                AND p.brand = #{q.brand}
+            </if>
+            <if test="q.categoryIds != null and q.categoryIds.size() > 0">
+                AND p.category_id IN
+                <foreach collection="q.categoryIds" item="cid" open="(" separator="," close=")">#{cid}</foreach>
+            </if>
+            <if test="q.status != null and q.status != ''">
+                AND p.status = #{q.status}
+            </if>
+            <if test="q.minPrice != null">
+                AND p.min_price &gt;= #{q.minPrice}
+            </if>
+            <if test="q.maxPrice != null">
+                AND p.min_price &lt;= #{q.maxPrice}
+            </if>
+        </where>
+    </sql>
+
+    <select id="search" resultType="com.wanxuan.shop.admin.ProductHit">
+        SELECT p.id,
+               p.title,
+               p.brand,
+               p.category_id AS categoryId,
+               p.min_price  AS minPrice,
+               p.sales,
+               p.status,
+               COALESCE(s.sku_count, 0) AS skuCount,
+               COALESCE(s.stock, 0)     AS stock
+          FROM product p
+          LEFT JOIN (SELECT product_id,
+                            COUNT(*)        AS sku_count,
+                            SUM(stock)      AS stock
+                       FROM sku
+                      WHERE status = 'ON'
+                      GROUP BY product_id) s ON s.product_id = p.id
+        <include refid="whereClause"/>
+        <choose>
+            <when test="q.sortBy == 'price'">ORDER BY p.min_price ASC, p.id DESC</when>
+            <when test="q.sortBy == 'sales'">ORDER BY p.sales DESC, p.id DESC</when>
+            <when test="q.sortBy == 'stock'">ORDER BY stock DESC, p.id DESC</when>
+            <otherwise>ORDER BY p.id DESC</otherwise>
+        </choose>
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+          FROM product p
+        <include refid="whereClause"/>
+    </select>
+</mapper>

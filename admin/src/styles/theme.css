@@ -1,0 +1,150 @@
+/* 万选的配色。Element Plus 的组件靠 --el- 开头的变量取色，改变量就不用逐个组件盖样式 */
+:root {
+  --gj-ink: #1d1d1f;
+  --gj-yellow: #ffcf33;
+  --gj-yellow-deep: #f2bd14;
+  --gj-yellow-soft: #fff5d1;
+  --gj-price: #d4380d;
+  --gj-price-soft: #fbece7;
+  --gj-green: #2f6b45;
+  --gj-green-soft: #e8f0ea;
+
+  --gj-bg: #f6f6f3;
+  --gj-surface: #ffffff;
+  --gj-text: #1d1d1f;
+  --gj-sub: #6f6e68;
+  --gj-line: #e4e3dc;
+  --gj-mute: #ecebe5;
+
+  --gj-font: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', sans-serif;
+  /* 表格里的数字：每个数字一样宽，竖着看能对齐 */
+  --gj-font-num: 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* 价签上的大数字：窄一点、直一点，像印上去的 */
+  --gj-font-price: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  /* 小票：打印机的等宽字 */
+  --gj-font-receipt: 'Cascadia Mono', 'Consolas', 'Menlo', 'Microsoft YaHei', monospace;
+}
+
+:root {
+  --el-font-family: var(--gj-font);
+
+  /* 主色用墨黑，链接、勾选框、翻页都跟着它；黄色只留给主按钮和选中态 */
+  --el-color-primary: #1d1d1f;
+  --el-color-primary-light-3: #616162;
+  --el-color-primary-light-5: #8e8e8f;
+  --el-color-primary-light-7: #c4c3be;
+  --el-color-primary-light-8: #dddcd6;
+  --el-color-primary-light-9: #f3f2ed;
+  --el-color-primary-dark-2: #000000;
+
+  --el-color-success: #2f6b45;
+  --el-color-success-light-3: #6d977d;
+  --el-color-success-light-5: #97b5a2;
+  --el-color-success-light-7: #c1d3c7;
+  --el-color-success-light-8: #d5e1da;
+  --el-color-success-light-9: #e8f0ea;
+  --el-color-success-dark-2: #265637;
+
+  --el-color-warning: #a87a00;
+  --el-color-warning-light-3: #c2a24d;
+  --el-color-warning-light-5: #d4bd80;
+  --el-color-warning-light-7: #e5d7b3;
+  --el-color-warning-light-8: #f3e4b0;
+  --el-color-warning-light-9: #fff5d1;
+  --el-color-warning-dark-2: #866200;
+
+  --el-color-danger: #d4380d;
+  --el-color-danger-light-3: #e17456;
+  --el-color-danger-light-5: #ea9c86;
+  --el-color-danger-light-7: #f2c3b6;
+  --el-color-danger-light-8: #f6d7cf;
+  --el-color-danger-light-9: #fbece7;
+  --el-color-danger-dark-2: #aa2d0a;
+
+  --el-color-error: #d4380d;
+  --el-color-error-light-3: #e17456;
+  --el-color-error-light-5: #ea9c86;
+  --el-color-error-light-7: #f2c3b6;
+  --el-color-error-light-8: #f6d7cf;
+  --el-color-error-light-9: #fbece7;
+  --el-color-error-dark-2: #aa2d0a;
+
+  --el-text-color-primary: #1d1d1f;
+  --el-text-color-regular: #3a3a3c;
+  --el-text-color-secondary: #6f6e68;
+  --el-text-color-placeholder: #96958e;
+  --el-border-color: #d3d2ca;
+  --el-border-color-light: #e4e3dc;
+  --el-border-color-lighter: #ecebe5;
+  --el-border-color-extra-light: #f3f2ed;
+  --el-fill-color: #f0efea;
+  --el-fill-color-light: #f6f6f3;
+  --el-fill-color-lighter: #fafaf8;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color-page: #f6f6f3;
+  --el-border-radius-base: 3px;
+  --el-box-shadow-light: 0 6px 20px rgb(29 29 31 / 12%);
+}
+
+/* 主按钮：价签黄底、黑字。链接样式的按钮不能套黄底，所以排除掉 */
+.el-button--primary:not(.is-link, .is-text, .is-plain) {
+  --el-button-text-color: #1d1d1f;
+  --el-button-bg-color: #ffcf33;
+  --el-button-border-color: #ffcf33;
+  --el-button-hover-text-color: #1d1d1f;
+  --el-button-hover-bg-color: #f2bd14;
+  --el-button-hover-border-color: #f2bd14;
+  --el-button-active-text-color: #1d1d1f;
+  --el-button-active-bg-color: #e5b010;
+  --el-button-active-border-color: #e5b010;
+  --el-button-disabled-text-color: #8b8674;
+  --el-button-disabled-bg-color: #fbedbd;
+  --el-button-disabled-border-color: #fbedbd;
+  font-weight: 600;
+}
+
+.el-radio-button {
+  --el-radio-button-checked-bg-color: #ffcf33;
+  --el-radio-button-checked-text-color: #1d1d1f;
+  --el-radio-button-checked-border-color: #f2bd14;
+}
+
+/* 表格：不要表头底色，用一道黑线压住，像账本 */
+.el-table {
+  --el-table-header-bg-color: #ffffff;
+  --el-table-header-text-color: #6f6e68;
+  --el-table-row-hover-bg-color: #fffbec;
+  --el-table-border-color: #ecebe5;
+  --el-table-text-color: #1d1d1f;
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.el-table th.el-table__cell.is-leaf {
+  border-bottom: 1px solid var(--gj-ink);
+}
+
+.el-table .el-table__cell {
+  padding: 9px 0;
+}
+
+.el-table .cell {
+  padding: 0 12px;
+}
+
+.el-dialog__title,
+.el-drawer__title {
+  color: var(--gj-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gj-line);
+}

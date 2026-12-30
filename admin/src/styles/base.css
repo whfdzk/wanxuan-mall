@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 1280px;
+  color: var(--gj-text);
+  font-family: var(--gj-font);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--gj-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 数字：等宽，竖着看能对齐 */
+.num {
+  font-family: var(--gj-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.price {
+  color: var(--gj-price);
+  font-family: var(--gj-font-price);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--gj-sub);
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.danger {
+  color: var(--gj-price);
+}
+
+.small {
+  font-size: 12px;
+}
+
+/*
+ * 价签：切掉左上角，再打一个小孔。导航选中、状态、价格都用它，是万选的记号。
+ * 小孔其实是个圆点，颜色要和它后面的底色一样，底色变了就改 --hole。
+ */
+.gj-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px 0 18px;
+  line-height: 22px;
+  white-space: nowrap;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px);
+}
+
+.gj-tag::before {
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  width: 5px;
+  height: 5px;
+  background: var(--hole, #ffffff);
+  border-radius: 50%;
+  content: '';
+  transform: translateY(-50%);
+}
+
+/* 一块白底内容区 */
+.sheet {
+  background: var(--gj-surface);
+  border: 1px solid var(--gj-line);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 20px 10px;
+}
+
+.sheet-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sheet-body {
+  padding: 6px 20px 20px;
+}
+
+/* 列表页顶上的筛选 */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px 12px;
+}
+
+/* 按钮之间的间隔由 gap 管，组件库自带的左边距会叠上来 */
+.filters .el-button + .el-button {
+  margin-left: 0;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 20px;
+}
+
+/* 表单底下的一句解释 */
+.field-hint {
+  width: 100%;
+  margin-top: 4px;
+  color: var(--gj-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 键盘操作时要看得见焦点在哪 */
+:focus-visible {
+  outline: 2px solid var(--gj-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

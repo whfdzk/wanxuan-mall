@@ -1,0 +1,46 @@
+{
+  "pages": [
+    { "path": "pages/home/index", "style": { "navigationBarTitleText": "万选" } },
+    { "path": "pages/category/index", "style": { "navigationBarTitleText": "分类" } },
+    { "path": "pages/cart/index", "style": { "navigationBarTitleText": "购物车" } },
+    { "path": "pages/mine/index", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/search/index", "style": { "navigationBarTitleText": "搜索" } },
+    { "path": "pages/result/index", "style": { "navigationBarTitleText": "搜索结果" } },
+    { "path": "pages/product/index", "style": { "navigationBarTitleText": "商品详情" } },
+    { "path": "pages/product/reviews", "style": { "navigationBarTitleText": "评价" } },
+    { "path": "pages/checkout/index", "style": { "navigationBarTitleText": "结算" } },
+    { "path": "pages/pay/index", "style": { "navigationBarTitleText": "付款" } },
+    { "path": "pages/orders/index", "style": { "navigationBarTitleText": "我的订单" } },
+    { "path": "pages/orders/detail", "style": { "navigationBarTitleText": "订单详情" } },
+    { "path": "pages/seckill/index", "style": { "navigationBarTitleText": "秒杀" } },
+    { "path": "pages/coupons/index", "style": { "navigationBarTitleText": "领券" } },
+    { "path": "pages/coupons/mine", "style": { "navigationBarTitleText": "我的券" } },
+    { "path": "pages/guide/index", "style": { "navigationBarTitleText": "AI 导购" } },
+    { "path": "pages/address/index", "style": { "navigationBarTitleText": "收货地址" } },
+    { "path": "pages/address/edit", "style": { "navigationBarTitleText": "编辑地址" } },
+    { "path": "pages/login/index", "style": { "navigationBarTitleText": "登录" } }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "万选",
+    "backgroundColor": "#F6F6F3",
+    "onReachBottomDistance": 240,
+    "maxWidth": 480
+  },
+  "tabBar": {
+    "color": "#6F6E68",
+    "selectedColor": "#1D1D1F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "height": "54px",
+    "fontSize": "11px",
+    "iconWidth": "25px",
+    "spacing": "2px",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "static/tab/stall.svg", "selectedIconPath": "static/tab/stall-on.svg" },
+      { "pagePath": "pages/category/index", "text": "分类", "iconPath": "static/tab/sort.svg", "selectedIconPath": "static/tab/sort-on.svg" },
+      { "pagePath": "pages/cart/index", "text": "购物车", "iconPath": "static/tab/basket.svg", "selectedIconPath": "static/tab/basket-on.svg" },
+      { "pagePath": "pages/mine/index", "text": "我的", "iconPath": "static/tab/mine.svg", "selectedIconPath": "static/tab/mine-on.svg" }
+    ]
+  }
+}

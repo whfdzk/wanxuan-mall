@@ -1,0 +1,224 @@
+/* 全局样式：颜色、字体，和几个到处都用的小类。页面自己的样式写在页面里。 */
+
+:root {
+  --ink: #1d1d1f;
+  /* 价签黄只给三种东西用：主按钮、价签、当前选中的标记。用多了就不显眼了 */
+  --yellow: #ffcf33;
+  --yellow-deep: #f0bb12;
+  --yellow-pale: #fff5d1;
+  --price: #d4380d;
+  --bg: #f6f6f3;
+  --card: #ffffff;
+  --sub: #6f6e68;
+  --faint: #a3a29a;
+  --line: #e4e3dc;
+  --fill: #efeee9;
+  --green: #3a7d44;
+  /* 价格用圆一点的数字，像摊主自己写的价签 */
+  --price-font: 'Avenir Next', 'Trebuchet MS', 'HarmonyOS Sans SC', Roboto, 'PingFang SC', sans-serif;
+  /* 小票用等宽数字，一列金额才对得齐 */
+  --mono: 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Roboto Mono', 'PingFang SC', 'Microsoft YaHei', monospace;
+}
+
+html body {
+  /* 宽屏时两边露出来的底色，比页面稍深，手机版面的边界看得出来 */
+  background: #e9e8e2;
+}
+
+page {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+view,
+input,
+textarea,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* uni 的按钮自带一圈灰边，去掉，边框由我们自己定 */
+button::after {
+  border: none;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--sub);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.tiny {
+  font-size: 12px;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+/* 没放在价签里的价格 */
+.money {
+  color: var(--price);
+  font-family: var(--price-font);
+  font-weight: 700;
+}
+
+.wrap {
+  padding: 12px 12px 24px;
+}
+
+/* 底部有固定操作条的页面，内容多留一截，不然最后一块会被挡住 */
+.wrap.with-bar {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+.card {
+  margin-bottom: 10px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* 小标题下面垫一笔黄色马克笔，像在价签上手画的重点线 */
+.marker {
+  display: inline-block;
+  padding: 0 4px 3px 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 Q24 2.5 50 5 T99 4 L98 8.5 Q70 7 48 9 T2 9Z' fill='%23FFCF33'/%3E%3C/svg%3E")
+    0 100% / 100% 8px no-repeat;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 只显示一行、两行，多的用省略号 */
+.one-line {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.two-lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* 固定在屏幕底部的操作条。左右用框架给的变量，宽屏时才会跟着内容区居中 */
+.bottom-bar {
+  position: fixed;
+  right: var(--window-right);
+  bottom: var(--window-bottom);
+  left: var(--window-left);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+
+/* 可选的小块：规格、筛选条件、例子 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 12px;
+  background: var(--fill);
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip.on {
+  background: var(--yellow-pale);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 活动小标签 */
+.promo {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid #ecc9bd;
+  border-radius: 3px;
+  color: var(--price);
+  font-size: 11px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--sub);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 加载时占位的灰块，慢慢地一明一暗 */
+.bone {
+  background: #e8e7e0;
+  border-radius: 4px;
+  animation: bone 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes bone {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* 用键盘切换时能看清焦点在哪 */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation-duration: 0s !important;
+  }
+}
